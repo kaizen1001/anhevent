@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Đăng Ký Số Áo Đội Nhóm (01 - 100)</title>
     <style>
         :root {
@@ -33,6 +33,12 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         body {
@@ -56,10 +62,11 @@
             background: none;
         }
 
+        /* Header */
         .app-header {
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f172a 100%);
             color: #ffffff;
-            padding: 16px 20px;
+            padding: 14px 16px;
             box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
             position: sticky;
             top: 0;
@@ -73,18 +80,19 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
         }
 
         .brand-box {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            min-width: 0;
         }
 
         .brand-icon {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
             background: rgba(59, 130, 246, 0.25);
             border: 1px solid rgba(147, 197, 253, 0.35);
@@ -95,27 +103,50 @@
         }
 
         .brand-title {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 800;
             letter-spacing: -0.01em;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
             flex-wrap: wrap;
         }
 
-        .live-badge {
+        @media (min-width: 640px) {
+            .brand-title {
+                font-size: 18px;
+            }
+        }
+
+        .sync-badge {
             font-size: 11px;
-            font-weight: 600;
-            padding: 2px 10px;
+            font-weight: 700;
+            padding: 2px 9px;
             border-radius: 999px;
-            background: rgba(16, 185, 129, 0.2);
+            background: rgba(16, 185, 129, 0.22);
             color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            display: inline-block;
+            animation: pulseDot 1.6s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.8); }
         }
 
         .brand-sub {
-            font-size: 12px;
+            font-size: 11.5px;
             color: #cbd5e1;
             margin-top: 2px;
         }
@@ -123,72 +154,82 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .btn-header {
-            padding: 9px 14px;
+            padding: 8px 12px;
             border-radius: 10px;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
             color: #ffffff;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.2);
             display: inline-flex;
             align-items: center;
             gap: 6px;
             transition: background 0.15s;
+            white-space: nowrap;
         }
 
         .btn-header:hover {
-            background: rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.24);
         }
 
+        /* Main Container */
         .main-container {
             flex: 1;
             max-width: 1200px;
             width: 100%;
             margin: 0 auto;
-            padding: 24px 16px 40px;
+            padding: 16px 12px 36px;
         }
 
+        @media (min-width: 640px) {
+            .main-container {
+                padding: 24px 16px 40px;
+            }
+        }
+
+        /* Active Hold Banner */
         .hold-banner {
             background: #fffbeb;
             border: 2px solid #f59e0b;
             border-radius: var(--radius-lg);
-            padding: 14px 18px;
-            margin-bottom: 20px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             box-shadow: var(--shadow-sm);
         }
 
         .hold-banner-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
         .hold-num-pill {
-            width: 44px;
-            height: 44px;
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
             background: #f59e0b;
             color: #ffffff;
             font-weight: 800;
-            font-size: 18px;
+            font-size: 17px;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .hold-banner-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             margin-left: auto;
         }
 
@@ -198,18 +239,26 @@
             color: #92400e;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-weight: 800;
-            font-size: 16px;
-            padding: 6px 12px;
+            font-size: 15px;
+            padding: 6px 11px;
             border-radius: 10px;
         }
 
+        /* Card & Toolbar */
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-sm);
-            padding: 20px;
-            margin-bottom: 24px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (min-width: 640px) {
+            .card {
+                padding: 20px;
+                margin-bottom: 24px;
+            }
         }
 
         .toolbar {
@@ -217,29 +266,30 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 14px;
         }
 
         .legend-group {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 16px;
+            gap: 12px 16px;
             font-size: 13px;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
         }
 
         .swatch {
-            width: 18px;
-            height: 18px;
-            border-radius: 6px;
+            width: 17px;
+            height: 17px;
+            border-radius: 5px;
             display: inline-block;
+            flex-shrink: 0;
         }
 
         .swatch-avail {
@@ -258,27 +308,36 @@
         }
 
         .filter-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
             width: 100%;
         }
 
         @media (min-width: 768px) {
             .filter-group {
+                display: flex;
                 width: auto;
             }
         }
 
         .input-control {
-            padding: 9px 13px;
+            padding: 9px 12px;
             border: 1px solid #cbd5e1;
             border-radius: 10px;
-            font-size: 13px;
+            font-size: 14px;
             background: #f8fafc;
             color: var(--text-main);
             outline: none;
+            width: 100%;
             transition: border-color 0.15s, background 0.15s;
+        }
+
+        @media (min-width: 768px) {
+            .input-control {
+                width: auto;
+                font-size: 13px;
+            }
         }
 
         .input-control:focus {
@@ -288,19 +347,28 @@
         }
 
         .section-heading {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 16px;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 14px;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
         }
 
+        @media (min-width: 640px) {
+            .section-heading {
+                font-size: 16px;
+                margin-bottom: 16px;
+            }
+        }
+
+        /* Jersey Grid: 5 cols on Mobile, 8 on Tablet, 10 on Laptop */
         .jersey-grid {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 8px;
+            gap: 7px;
         }
 
         @media (min-width: 640px) {
@@ -318,16 +386,23 @@
         }
 
         .num-cell {
-            height: 68px;
+            height: 64px;
             border-radius: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 4px;
+            padding: 4px 2px;
             position: relative;
             transition: transform 0.12s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
             user-select: none;
+        }
+
+        @media (min-width: 640px) {
+            .num-cell {
+                height: 68px;
+                padding: 4px;
+            }
         }
 
         .num-cell-avail {
@@ -352,12 +427,14 @@
             background: #fef3c7;
             border: 2px solid #f59e0b;
             color: #92400e;
+            cursor: not-allowed;
         }
 
         .num-cell-hold-me {
             background: #fde68a;
             border: 2px solid #d97706;
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+            cursor: pointer;
         }
 
         .num-cell-taken {
@@ -369,10 +446,16 @@
         }
 
         .cell-num {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 800;
             line-height: 1.1;
             font-variant-numeric: tabular-nums;
+        }
+
+        @media (min-width: 640px) {
+            .cell-num {
+                font-size: 20px;
+            }
         }
 
         .num-cell-taken .cell-num {
@@ -381,15 +464,22 @@
         }
 
         .cell-sub {
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 700;
             margin-top: 3px;
             max-width: 100%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            padding: 0 4px;
+            padding: 0 3px;
             color: var(--primary);
+        }
+
+        @media (min-width: 640px) {
+            .cell-sub {
+                font-size: 10px;
+                padding: 0 4px;
+            }
         }
 
         .num-cell-hold .cell-sub {
@@ -402,6 +492,7 @@
             text-transform: uppercase;
         }
 
+        /* Taken Table */
         .table-header-bar {
             display: flex;
             flex-wrap: wrap;
@@ -414,6 +505,7 @@
         .table-wrap {
             width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             border: 1px solid var(--border-color);
             border-radius: 12px;
         }
@@ -423,6 +515,7 @@
             border-collapse: collapse;
             text-align: left;
             font-size: 13px;
+            min-width: 580px;
         }
 
         th {
@@ -432,12 +525,13 @@
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            padding: 12px 14px;
+            padding: 11px 12px;
             border-bottom: 1px solid var(--border-color);
+            white-space: nowrap;
         }
 
         td {
-            padding: 11px 14px;
+            padding: 10px 12px;
             border-bottom: 1px solid #f1f5f9;
             vertical-align: middle;
         }
@@ -470,12 +564,13 @@
             font-size: 11px;
         }
 
+        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 11px 18px;
+            padding: 11px 16px;
             border-radius: 12px;
             font-size: 14px;
             font-weight: 700;
@@ -486,13 +581,18 @@
             transform: scale(0.98);
         }
 
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
         .btn-primary {
             background: var(--primary);
             color: #ffffff;
             box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover:not(:disabled) {
             background: var(--primary-dark);
         }
 
@@ -534,15 +634,16 @@
         }
 
         .btn-sm {
-            padding: 6px 11px;
+            padding: 7px 11px;
             font-size: 12px;
             border-radius: 8px;
         }
 
+        /* Footer */
         .app-footer {
             background: #ffffff;
             border-top: 1px solid var(--border-color);
-            padding: 20px 16px;
+            padding: 18px 16px;
             margin-top: auto;
         }
 
@@ -562,13 +663,13 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 12px;
-            border-radius: 8px;
+            padding: 8px 13px;
+            border-radius: 9px;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             color: #334155;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .btn-admin-footer:hover {
@@ -580,26 +681,33 @@
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: rgba(15, 23, 42, 0.76);
+            background: rgba(15, 23, 42, 0.78);
             align-items: center;
             justify-content: center;
-            padding: 14px;
+            padding: 8px;
             overflow-y: auto;
+        }
+
+        @media (min-width: 640px) {
+            .modal-backdrop {
+                padding: 16px;
+            }
         }
 
         .modal-box {
             background: #ffffff;
-            border-radius: 20px;
+            border-radius: 18px;
             box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35);
             width: 100%;
-            max-height: 94vh;
+            max-height: 92dvh;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             border: 1px solid var(--border-color);
             animation: modalPop 0.18s ease-out;
         }
 
         @keyframes modalPop {
-            from { opacity: 0; transform: scale(0.96); }
+            from { opacity: 0; transform: scale(0.97); }
             to { opacity: 1; transform: scale(1); }
         }
 
@@ -610,26 +718,34 @@
         .modal-head {
             background: #0f172a;
             color: #ffffff;
-            padding: 14px 20px;
+            padding: 12px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             position: sticky;
             top: 0;
             z-index: 10;
         }
 
+        @media (min-width: 640px) {
+            .modal-head {
+                padding: 14px 20px;
+            }
+        }
+
         .modal-body-grid {
-            padding: 18px 20px;
+            padding: 14px 16px 20px;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 20px;
+            gap: 18px;
         }
 
         @media (min-width: 840px) {
             .modal-body-grid {
+                padding: 18px 20px;
                 grid-template-columns: 1.32fr 0.88fr;
+                gap: 20px;
             }
         }
 
@@ -637,16 +753,16 @@
         .jersey-preview-card {
             background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
             border: 1px solid #dbeafe;
-            border-radius: 16px;
-            padding: 12px 14px;
+            border-radius: 14px;
+            padding: 10px 12px;
             display: flex;
             align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
+            gap: 12px;
+            margin-bottom: 12px;
         }
 
         .form-group {
-            margin-bottom: 13px;
+            margin-bottom: 12px;
         }
 
         .form-label {
@@ -657,15 +773,23 @@
             margin-bottom: 5px;
         }
 
+        /* Font-size 16px on mobile prevents iOS Safari auto-zoom when focusing input */
         .form-input {
             width: 100%;
-            padding: 9px 12px;
+            padding: 10px 12px;
             border: 1px solid #cbd5e1;
             border-radius: 10px;
-            font-size: 14px;
+            font-size: 16px;
             color: var(--text-main);
             outline: none;
             background: #ffffff;
+        }
+
+        @media (min-width: 768px) {
+            .form-input {
+                font-size: 14px;
+                padding: 9px 12px;
+            }
         }
 
         .form-input:focus {
@@ -691,7 +815,7 @@
             border: 1px solid #e2e8f0;
             border-radius: 14px;
             padding: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .size-panel-head {
@@ -709,7 +833,7 @@
             color: #2563eb;
             background: #eff6ff;
             border: 1px solid #bfdbfe;
-            padding: 3px 9px;
+            padding: 4px 10px;
             border-radius: 999px;
             transition: background 0.15s;
         }
@@ -763,9 +887,11 @@
         }
 
         .size-option span {
-            display: block;
-            text-align: center;
-            padding: 8px 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            padding: 6px 2px;
             border: 1.5px solid #cbd5e1;
             border-radius: 8px;
             font-size: 12px;
@@ -790,7 +916,7 @@
 
         .size-spec-pill {
             margin-top: 9px;
-            padding: 7px 10px;
+            padding: 8px 10px;
             border-radius: 9px;
             background: #eff6ff;
             border: 1px solid #bfdbfe;
@@ -816,6 +942,7 @@
             border-collapse: collapse;
             font-size: 11px;
             text-align: center;
+            min-width: 440px;
         }
 
         .size-chart-table th {
@@ -848,7 +975,7 @@
             background: #f8fafc;
             border: 1px solid var(--border-color);
             border-radius: 16px;
-            padding: 16px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -857,12 +984,12 @@
         }
 
         .qr-frame {
-            width: 205px;
-            height: 205px;
+            width: 195px;
+            height: 195px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
             border-radius: 14px;
-            padding: 10px;
+            padding: 8px;
             margin: 10px 0;
             display: flex;
             align-items: center;
@@ -882,7 +1009,7 @@
             border-radius: 12px;
             padding: 11px;
             text-align: left;
-            font-size: 12px;
+            font-size: 12.5px;
         }
 
         .bank-row {
@@ -898,33 +1025,34 @@
         }
 
         .memo-box {
-            margin-top: 4px;
+            margin-top: 5px;
             background: #f1f5f9;
-            padding: 7px 10px;
+            padding: 8px 10px;
             border-radius: 8px;
             font-family: ui-monospace, monospace;
             font-weight: 700;
             color: #0f172a;
             word-break: break-all;
+            font-size: 12.5px;
         }
 
         /* Toast */
         .toast-wrap {
             position: fixed;
-            top: 16px;
-            right: 16px;
+            top: 14px;
+            right: 14px;
             z-index: 10000;
             display: flex;
             flex-direction: column;
             gap: 8px;
             max-width: 340px;
-            width: calc(100% - 32px);
+            width: calc(100% - 28px);
             pointer-events: none;
         }
 
         .toast-item {
             pointer-events: auto;
-            padding: 12px 16px;
+            padding: 11px 14px;
             border-radius: 12px;
             font-size: 13px;
             font-weight: 600;
@@ -943,22 +1071,28 @@
         <div class="header-inner">
             <div class="brand-box">
                 <div class="brand-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
                     </svg>
                 </div>
                 <div>
                     <div class="brand-title">
                         <span>ĐĂNG KÝ SỐ ÁO ĐỘI NHÓM</span>
-                        <span class="live-badge">01 - 100</span>
+                        <span id="cloud-sync-badge" class="sync-badge">
+                            <span class="sync-dot"></span>
+                            <span id="cloud-sync-text">Đồng bộ trực tuyến</span>
+                        </span>
                     </div>
-                    <div class="brand-sub">Chọn số trống • Giữ chỗ tự động 10 phút • Auto tính size & VietQR</div>
+                    <div class="brand-sub">Số 01 - 100 • Giữ chỗ tự động 10 phút • Auto tính size & VietQR</div>
                 </div>
             </div>
 
             <div class="header-actions">
+                <button type="button" class="btn-header" onclick="manualCloudSync()" title="Đồng bộ lại dữ liệu mới nhất">
+                    <span>↻ Làm mới</span>
+                </button>
                 <button type="button" class="btn-header" onclick="scrollToTable()">
-                    <span>Danh sách đã chốt (<strong id="header-taken-count">0</strong>/100)</span>
+                    <span>Đã chốt (<strong id="header-taken-count">0</strong>/100)</span>
                 </button>
             </div>
         </div>
@@ -1025,7 +1159,7 @@
             <div class="table-header-bar">
                 <div>
                     <h2 style="font-size: 16px; font-weight: 800;">Danh Sách Số Áo Đã Chốt</h2>
-                    <p style="font-size: 12px; color: var(--text-muted);">Các số áo đã khóa không thể chọn lại</p>
+                    <p style="font-size: 12px; color: var(--text-muted);">Các số áo đã khóa được đồng bộ trực tuyến và không thể chọn lại</p>
                 </div>
                 <div id="admin-actions-bar" style="display: none; gap: 8px; flex-wrap: wrap;">
                     <button type="button" class="btn btn-emerald btn-sm" onclick="exportToCSV()">Xuất Excel (.csv)</button>
@@ -1085,15 +1219,15 @@
                 <div style="display: flex; align-items: center; gap: 10px;">
                     <span style="background: #2563eb; padding: 4px 10px; border-radius: 8px; font-weight: 800; font-size: 16px;">#<span id="modal-jersey-title">01</span></span>
                     <div>
-                        <div style="font-weight: 700; font-size: 15px;">Đăng Ký & Thanh Toán Số Áo</div>
-                        <div style="font-size: 11px; color: #cbd5e1;">Đang giữ số riêng cho bạn</div>
+                        <div style="font-weight: 700; font-size: 14.5px;">Đăng Ký & Thanh Toán Số Áo</div>
+                        <div style="font-size: 11px; color: #cbd5e1;">Đang khóa giữ số riêng cho bạn</div>
                     </div>
                 </div>
                 <div style="display: flex; align-items: center; gap: 8px;">
-                    <span style="background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(251, 191, 36, 0.5); color: #fcd34d; padding: 5px 10px; border-radius: 8px; font-size: 13px; font-weight: 800; font-family: monospace;">
+                    <span style="background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(251, 191, 36, 0.5); color: #fcd34d; padding: 5px 9px; border-radius: 8px; font-size: 12.5px; font-weight: 800; font-family: monospace;">
                         Giữ: <span id="modal-countdown">10:00</span>
                     </span>
-                    <button type="button" onclick="closeModalKeepHolding()" title="Thu nhỏ" style="width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.12); color: #ffffff; font-weight: 800;">—</button>
+                    <button type="button" onclick="closeModalKeepHolding()" title="Thu nhỏ" style="width: 34px; height: 34px; border-radius: 8px; background: rgba(255,255,255,0.14); color: #ffffff; font-weight: 800;">—</button>
                 </div>
             </div>
 
@@ -1101,7 +1235,7 @@
                 <!-- Cột Trái: Xem trước áo + Form + Auto Size -->
                 <div>
                     <div class="jersey-preview-card">
-                        <svg viewBox="0 0 200 220" width="90" height="100" style="flex-shrink: 0;">
+                        <svg viewBox="0 0 200 220" width="84" height="94" style="flex-shrink: 0;">
                             <path d="M55,20 L145,20 L190,60 L165,90 L145,72 L145,205 L55,205 L55,72 L35,90 L10,60 Z" fill="#1e3a8a" stroke="#172554" stroke-width="4" stroke-linejoin="round"/>
                             <path d="M72,20 Q100,45 128,20" fill="none" stroke="#60a5fa" stroke-width="5"/>
                             <path d="M13,58 L37,87 M187,58 L163,87" stroke="#60a5fa" stroke-width="4"/>
@@ -1144,14 +1278,14 @@
                                 <div>
                                     <label class="form-label" for="input-height" style="font-size: 11px; color: #475569;">Chiều cao (tùy chọn)</label>
                                     <div class="hw-input-wrap">
-                                        <input type="number" id="input-height" class="form-input" min="130" max="220" oninput="autoDetectSize()" placeholder="VD: 170">
+                                        <input type="number" id="input-height" class="form-input" inputmode="numeric" min="130" max="220" oninput="autoDetectSize()" placeholder="VD: 170">
                                         <span class="hw-unit">cm</span>
                                     </div>
                                 </div>
                                 <div>
                                     <label class="form-label" for="input-weight" style="font-size: 11px; color: #475569;">Cân nặng (tùy chọn)</label>
                                     <div class="hw-input-wrap">
-                                        <input type="number" id="input-weight" class="form-input" min="35" max="140" oninput="autoDetectSize()" placeholder="VD: 65">
+                                        <input type="number" id="input-weight" class="form-input" inputmode="numeric" min="35" max="140" oninput="autoDetectSize()" placeholder="VD: 65">
                                         <span class="hw-unit">kg</span>
                                     </div>
                                 </div>
@@ -1249,7 +1383,7 @@
 
                         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f1f5f9;">
                             <button type="button" class="btn btn-ghost" onclick="cancelAndReleaseHold()">Hủy giữ số</button>
-                            <button type="submit" id="submit-booking-btn" class="btn btn-primary" style="flex: 1;">
+                            <button type="submit" id="submit-booking-btn" class="btn btn-primary" style="flex: 1; min-width: 200px;">
                                 <span id="submit-btn-label">Xác Nhận Đặt Áo & Gửi Mail</span>
                             </button>
                         </div>
@@ -1276,19 +1410,19 @@
                             <span style="color: #64748b;">Số tài khoản:</span>
                             <div style="display: flex; align-items: center; gap: 6px;">
                                 <strong style="color: #1d4ed8; font-family: monospace; font-size: 14px;">864810012222</strong>
-                                <button type="button" class="btn btn-ghost btn-sm" style="padding: 3px 7px; font-size: 11px;" onclick="copyText('864810012222', 'Đã sao chép số tài khoản!')">Copy</button>
+                                <button type="button" class="btn btn-ghost btn-sm" style="padding: 4px 8px; font-size: 11px;" onclick="copyText('864810012222', 'Đã sao chép số tài khoản!')">Copy</button>
                             </div>
                         </div>
                         <div style="padding-top: 6px;">
                             <div style="display: flex; align-items: center; justify-content: space-between;">
                                 <span style="color: #64748b;">Nội dung chuyển khoản:</span>
-                                <button type="button" style="color: #2563eb; font-weight: 700; font-size: 11px;" onclick="copyTransferMemo()">Copy nội dung</button>
+                                <button type="button" style="color: #2563eb; font-weight: 700; font-size: 11.5px;" onclick="copyTransferMemo()">Copy nội dung</button>
                             </div>
                             <div id="transfer-memo-display" class="memo-box">AO 01 M</div>
                         </div>
                     </div>
 
-                    <div style="font-size: 11px; color: #64748b; margin-top: 10px;">
+                    <div style="font-size: 11.5px; color: #64748b; margin-top: 10px;">
                         Chuyển khoản xong, bấm <strong>"Xác Nhận Đặt Áo & Gửi Mail"</strong> để chốt số áo.
                     </div>
                 </div>
@@ -1300,7 +1434,7 @@
     <!-- MODAL 2: XÁC NHẬN THÀNH CÔNG                                        -->
     <!-- =================================================================== -->
     <div id="success-modal" class="modal-backdrop" style="display: none;">
-        <div class="modal-box modal-md" style="padding: 28px 24px; text-align: center;">
+        <div class="modal-box modal-md" style="padding: 26px 22px; text-align: center;">
             <div style="width: 56px; height: 56px; border-radius: 50%; background: #d1fae5; color: #059669; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-size: 26px; font-weight: 800;">✓</div>
             <h3 style="font-size: 20px; font-weight: 800; color: #0f172a;">Đặt Số Áo Thành Công!</h3>
             <p id="email-delivery-notice" style="font-size: 13px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 10px 12px; border-radius: 10px; margin-top: 10px; font-weight: 600;">
@@ -1324,7 +1458,7 @@
     <!-- MODAL 3: ĐĂNG NHẬP QUẢN TRỊ                                        -->
     <!-- =================================================================== -->
     <div id="admin-login-modal" class="modal-backdrop" style="display: none;">
-        <div class="modal-box modal-sm" style="padding: 24px;">
+        <div class="modal-box modal-sm" style="padding: 22px;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
                 <h3 style="font-size: 17px; font-weight: 800;">Đăng Nhập Quản Trị</h3>
                 <button type="button" onclick="hideEl('admin-login-modal')" style="font-size: 18px; color: #64748b; padding: 4px;">✕</button>
@@ -1343,24 +1477,13 @@
     <!-- MODAL 4: XÁC NHẬN MỞ KHÓA SỐ ÁO ADMIN                              -->
     <!-- =================================================================== -->
     <div id="admin-unlock-modal" class="modal-backdrop" style="display: none;">
-        <div class="modal-box modal-sm" style="padding: 24px; text-align: center;">
+        <div class="modal-box modal-sm" style="padding: 22px; text-align: center;">
             <h3 style="font-size: 18px; font-weight: 800; color: #0f172a;">Mở Khóa Số Áo #<span id="unlock-target-num">00</span>?</h3>
             <p style="font-size: 13px; color: #64748b; margin: 10px 0 20px;">Thông tin người đặt hiện tại sẽ bị xóa và số áo này sẽ mở lại trạng thái Trống.</p>
             <div style="display: flex; gap: 10px;">
                 <button type="button" class="btn btn-ghost" style="flex: 1;" onclick="hideEl('admin-unlock-modal')">Hủy</button>
                 <button type="button" class="btn btn-danger" style="flex: 1;" onclick="confirmAdminUnlock()">Mở khóa ngay</button>
             </div>
-        </div>
-    </div>
-
-    <!-- =================================================================== -->
-    <!-- MÀN CHẮN BẢO MẬT F12 / DEVTOOLS                                    -->
-    <!-- =================================================================== -->
-    <div id="sec-shield-overlay" class="modal-backdrop" style="display: none; background: rgba(2, 6, 23, 0.96); z-index: 99999; text-align: center; user-select: none;">
-        <div class="modal-box modal-sm" style="background: #0f172a; border: 1px solid rgba(239, 68, 68, 0.45); color: #ffffff; padding: 28px 22px;">
-            <div style="font-size: 32px; margin-bottom: 10px;">🛡️</div>
-            <h3 style="font-size: 18px; font-weight: 800; color: #f87171;">Cảnh Báo Bảo Mật</h3>
-            <p style="font-size: 13px; color: #cbd5e1; margin-top: 8px; line-height: 1.6;">Công cụ kiểm tra mã nguồn (DevTools) đang được mở. Vui lòng đóng công cụ này để tiếp tục đăng ký số áo.</p>
         </div>
     </div>
 
@@ -1373,11 +1496,13 @@
                 "ODY0ODEwMDEyMjIy",
                 "S0lNIFRVQU4gQU4=",
                 "VHVhbmFuMTAwMUA=",
-                "amVyc2V5X3N0YXRlX2doX3Yx",
-                "amVyc2V5X2NoYW5uZWxfZ2hfdjE=",
+                "amVyc2V5X3N0YXRlX2doX3Yy",
+                "amVyc2V5X2NoYW5uZWxfZ2hfdjI=",
                 "aHR0cHM6Ly9pbWcudmlldHFyLmlvL2ltYWdlLw==",
                 "YXBwbGljYXRpb24vanNvbg==",
-                "UE9TVA=="
+                "UE9TVA==",
+                "aHR0cHM6Ly9udGZ5LnNoLw==",
+                "dGV4dC9wbGFpbjtjaGFyc2V0PVVURi04"
             ];
             const _0x2a = (_0x0) => atob(_0x1f[_0x0]);
 
@@ -1396,25 +1521,48 @@
             const SIZE_KEYS = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL", "6XL"];
 
             let jerseyState = {};
+            let unlockedAtMap = {};
+            let seenEventIds = new Set();
             let activeJerseyNum = null;
             let isAdminMode = false;
             let pendingUnlockNum = null;
             let lastOrderSummaryText = "";
             let isAutoSizeActive = false;
+            let sseStream = null;
 
-            // Tạo mã phiên duy nhất cho người dùng hiện tại
-            let mySessionId = sessionStorage.getItem("jersey_uid_v1");
+            // Mã định danh duy nhất cho thiết bị/phiên người dùng
+            let mySessionId = sessionStorage.getItem("jersey_uid_v2");
             if (!mySessionId) {
                 mySessionId = "u_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
-                sessionStorage.setItem("jersey_uid_v1", mySessionId);
+                sessionStorage.setItem("jersey_uid_v2", mySessionId);
             }
 
-            // Kênh đồng bộ giữa các tab trình duyệt
+            // Tạo tên kênh đồng bộ đám mây cố định theo URL GitHub Pages
+            function getCloudTopicName() {
+                const host = (window.location.hostname || "local").toLowerCase();
+                const path = (window.location.pathname || "/")
+                    .replace(/\/index\.html$/i, "")
+                    .replace(/\/+$/, "") || "/";
+                const seed = host + path + "_kta_864810012222";
+                let h1 = 5381;
+                let h2 = 52711;
+                for (let i = 0; i < seed.length; i++) {
+                    const c = seed.charCodeAt(i);
+                    h1 = ((h1 << 5) + h1) ^ c;
+                    h2 = ((h2 << 5) + h2) ^ c;
+                }
+                return "kta_ao_" + (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36);
+            }
+
+            const CLOUD_TOPIC = getCloudTopicName();
+            const CLOUD_BASE_URL = _0x2a(11) + CLOUD_TOPIC;
+
+            // Kênh đồng bộ tức thì giữa các tab trên cùng thiết bị
             let syncChannel = null;
             try {
                 syncChannel = new BroadcastChannel(_0x2a(7));
                 syncChannel.onmessage = function() {
-                    loadState();
+                    loadLocalState();
                     refreshAllUI();
                 };
             } catch (e) {}
@@ -1431,6 +1579,26 @@
                     .replace(/Đ/g, "D")
                     .replace(/[^a-zA-Z0-9\s]/g, "")
                     .trim();
+            }
+
+            function setSyncBadge(state, text) {
+                const badge = document.getElementById("cloud-sync-badge");
+                const label = document.getElementById("cloud-sync-text");
+                if (!badge || !label) return;
+                label.textContent = text;
+                if (state === "syncing") {
+                    badge.style.background = "rgba(245, 158, 11, 0.25)";
+                    badge.style.color = "#fde68a";
+                    badge.style.borderColor = "rgba(251, 191, 36, 0.45)";
+                } else if (state === "offline") {
+                    badge.style.background = "rgba(239, 68, 68, 0.25)";
+                    badge.style.color = "#fecaca";
+                    badge.style.borderColor = "rgba(248, 113, 113, 0.45)";
+                } else {
+                    badge.style.background = "rgba(16, 185, 129, 0.22)";
+                    badge.style.color = "#6ee7b7";
+                    badge.style.borderColor = "rgba(16, 185, 129, 0.4)";
+                }
             }
 
             function showToast(msg, type) {
@@ -1458,22 +1626,244 @@
                 if (el) el.style.display = "none";
             }
 
-            function loadState() {
+            function loadLocalState() {
                 try {
                     const raw = localStorage.getItem(_0x2a(6));
-                    jerseyState = raw ? JSON.parse(raw) : {};
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && parsed.slots) {
+                            jerseyState = parsed.slots || {};
+                            unlockedAtMap = parsed.unlocked || {};
+                        } else {
+                            jerseyState = parsed || {};
+                        }
+                    }
                 } catch (e) {
                     jerseyState = {};
                 }
                 cleanExpiredHolds(false);
             }
 
-            function saveState() {
+            function saveLocalState() {
                 try {
-                    localStorage.setItem(_0x2a(6), JSON.stringify(jerseyState));
+                    localStorage.setItem(_0x2a(6), JSON.stringify({
+                        slots: jerseyState,
+                        unlocked: unlockedAtMap
+                    }));
                     if (syncChannel) syncChannel.postMessage({ updated: Date.now() });
                 } catch (e) {}
             }
+
+            // Đẩy sự kiện lên Cloud để mọi điện thoại/laptop đều nhận ngay
+            async function publishCloudEvent(payload) {
+                try {
+                    const bodyStr = JSON.stringify({
+                        v: 2,
+                        sender: mySessionId,
+                        ts: Date.now(),
+                        ...payload
+                    });
+                    await fetch(CLOUD_BASE_URL, {
+                        method: _0x2a(10),
+                        headers: { "Content-Type": _0x2a(12) },
+                        body: bodyStr
+                    });
+                } catch (e) {}
+            }
+
+            // Gộp một sự kiện từ Cloud vào trạng thái hiện tại theo luật ưu tiên
+            function applyCloudPayload(evt, isLive) {
+                if (!evt || typeof evt !== "object") return false;
+                const now = Date.now();
+                let changed = false;
+
+                if (evt.type === "snapshot" && evt.taken && typeof evt.taken === "object") {
+                    for (const key of Object.keys(evt.taken)) {
+                        const rec = evt.taken[key];
+                        if (!rec || rec.status !== "taken") continue;
+                        const recTs = rec.ts || evt.ts || 0;
+                        if ((unlockedAtMap[key] || 0) > recTs) continue;
+                        if (!jerseyState[key] || jerseyState[key].status !== "taken") {
+                            if (activeJerseyNum === key && rec.holderId !== mySessionId) {
+                                activeJerseyNum = null;
+                                hideEl("booking-modal");
+                                if (isLive) showToast("Số #" + key + " vừa có người chốt trước!", "error");
+                            }
+                            jerseyState[key] = rec;
+                            changed = true;
+                        }
+                    }
+                } else if (evt.type === "book" && evt.key && evt.record) {
+                    const key = evt.key;
+                    const rec = evt.record;
+                    const recTs = rec.ts || evt.ts || 0;
+                    if ((unlockedAtMap[key] || 0) <= recTs) {
+                        const prev = jerseyState[key];
+                        if (!prev || prev.status !== "taken" || (prev.ts || 0) < recTs) {
+                            if (activeJerseyNum === key && rec.holderId !== mySessionId) {
+                                activeJerseyNum = null;
+                                hideEl("booking-modal");
+                                if (isLive) showToast("Rất tiếc! Số #" + key + " vừa được chốt bởi " + (rec.printName || "người khác") + ".", "error");
+                            }
+                            jerseyState[key] = rec;
+                            changed = true;
+                        }
+                    }
+                } else if (evt.type === "hold" && evt.key && evt.record) {
+                    const key = evt.key;
+                    const rec = evt.record;
+                    if (rec.expiresAt > now) {
+                        const cur = jerseyState[key];
+                        if (!cur || (cur.status === "holding" && cur.expiresAt <= now)) {
+                            jerseyState[key] = rec;
+                            changed = true;
+                        } else if (cur.status === "holding") {
+                            const recTs = rec.ts || evt.ts || 0;
+                            const curTs = cur.ts || 0;
+                            // Ai bấm giữ trước (ts nhỏ hơn) sẽ thắng
+                            if (recTs < curTs || (recTs === curTs && String(rec.holderId) < String(cur.holderId))) {
+                                if (activeJerseyNum === key && rec.holderId !== mySessionId) {
+                                    activeJerseyNum = null;
+                                    hideEl("booking-modal");
+                                    if (isLive) showToast("Số #" + key + " vừa có người khác bấm giữ trước vài giây!", "warn");
+                                }
+                                jerseyState[key] = rec;
+                                changed = true;
+                            }
+                        }
+                    }
+                } else if (evt.type === "release" && evt.key) {
+                    const key = evt.key;
+                    const cur = jerseyState[key];
+                    if (cur && cur.status === "holding" && cur.holderId === evt.holderId) {
+                        delete jerseyState[key];
+                        changed = true;
+                    }
+                } else if (evt.type === "unlock" && evt.key) {
+                    const key = evt.key;
+                    const uTs = evt.ts || Date.now();
+                    unlockedAtMap[key] = Math.max(unlockedAtMap[key] || 0, uTs);
+                    const cur = jerseyState[key];
+                    if (cur && (cur.ts || 0) <= uTs) {
+                        if (activeJerseyNum === key) {
+                            activeJerseyNum = null;
+                            hideEl("booking-modal");
+                        }
+                        delete jerseyState[key];
+                        changed = true;
+                    }
+                }
+
+                return changed;
+            }
+
+            // Tải toàn bộ lịch sử sự kiện từ Cloud và đồng bộ
+            async function fetchCloudHistory(isManual) {
+                if (isManual) setSyncBadge("syncing", "Đang đồng bộ...");
+                try {
+                    const res = await fetch(CLOUD_BASE_URL + "/json?poll=1&since=all&_t=" + Date.now(), {
+                        cache: "no-store"
+                    });
+                    if (!res.ok) throw new Error("sync_err");
+                    const text = await res.text();
+                    const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+                    const events = [];
+
+                    for (const line of lines) {
+                        try {
+                            const envelope = JSON.parse(line);
+                            if (envelope && envelope.event === "message" && envelope.message) {
+                                if (envelope.id) seenEventIds.add(envelope.id);
+                                const payload = JSON.parse(envelope.message);
+                                if (!payload.ts && envelope.time) {
+                                    payload.ts = envelope.time * 1000;
+                                }
+                                events.push(payload);
+                            }
+                        } catch (err) {}
+                    }
+
+                    // Sắp xếp theo thời gian tăng dần để xử lý chuẩn thứ tự trước-sau
+                    events.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+                    let anyChanged = false;
+                    for (const ev of events) {
+                        if (applyCloudPayload(ev, false)) {
+                            anyChanged = true;
+                        }
+                    }
+
+                    cleanExpiredHolds(false);
+                    saveLocalState();
+                    refreshAllUI();
+                    setSyncBadge("online", "Đồng bộ trực tuyến");
+
+                    // Nếu máy này có đơn đã chốt nhưng trên cloud chưa có (do quá hạn lưu tạm), đẩy lại snapshot lên cloud
+                    const localTaken = {};
+                    let hasUnpublishedTaken = false;
+                    const cloudTakenKeys = new Set();
+                    for (const ev of events) {
+                        if (ev.type === "book" && ev.key) cloudTakenKeys.add(ev.key);
+                        if (ev.type === "snapshot" && ev.taken) {
+                            Object.keys(ev.taken).forEach(k => cloudTakenKeys.add(k));
+                        }
+                    }
+                    for (let i = 1; i <= 100; i++) {
+                        const k = padNum(i);
+                        if (jerseyState[k] && jerseyState[k].status === "taken") {
+                            localTaken[k] = jerseyState[k];
+                            if (!cloudTakenKeys.has(k)) hasUnpublishedTaken = true;
+                        }
+                    }
+                    if (hasUnpublishedTaken && Object.keys(localTaken).length > 0) {
+                        publishCloudEvent({ type: "snapshot", taken: localTaken });
+                    }
+
+                    if (isManual) {
+                        showToast("Đã đồng bộ dữ liệu mới nhất!", "info");
+                    }
+                } catch (e) {
+                    setSyncBadge("offline", "Chế độ ngoại tuyến");
+                    if (isManual) {
+                        showToast("Không thể kết nối máy chủ đồng bộ, đang dùng dữ liệu tạm.", "warn");
+                    }
+                }
+            }
+
+            // Kết nối luồng thời gian thực SSE để nhận cập nhật ngay lập tức
+            function connectCloudStream() {
+                if (sseStream) {
+                    try { sseStream.close(); } catch (e) {}
+                }
+                try {
+                    sseStream = new EventSource(CLOUD_BASE_URL + "/sse");
+                    sseStream.onopen = function() {
+                        setSyncBadge("online", "Đồng bộ trực tuyến");
+                    };
+                    sseStream.onmessage = function(e) {
+                        try {
+                            const envelope = JSON.parse(e.data);
+                            if (envelope && envelope.event === "message" && envelope.message) {
+                                if (envelope.id && seenEventIds.has(envelope.id)) return;
+                                if (envelope.id) seenEventIds.add(envelope.id);
+                                const payload = JSON.parse(envelope.message);
+                                if (applyCloudPayload(payload, true)) {
+                                    saveLocalState();
+                                    refreshAllUI();
+                                }
+                            }
+                        } catch (err) {}
+                    };
+                    sseStream.onerror = function() {
+                        setSyncBadge("syncing", "Đang kết nối lại...");
+                    };
+                } catch (e) {}
+            }
+
+            window.manualCloudSync = function() {
+                fetchCloudHistory(true);
+                connectCloudStream();
+            };
 
             function cleanExpiredHolds(shouldRender) {
                 const now = Date.now();
@@ -1492,7 +1882,7 @@
                     }
                 }
                 if (changed) {
-                    saveState();
+                    saveLocalState();
                     if (shouldRender) refreshAllUI();
                 }
             }
@@ -1520,19 +1910,18 @@
                 cleanExpiredHolds(true);
                 const now = Date.now();
 
-                // Cập nhật đồng hồ trên các ô đang giữ
                 for (let i = 1; i <= 100; i++) {
                     const key = padNum(i);
                     const item = jerseyState[key];
                     if (item && item.status === "holding") {
                         const subEl = document.getElementById("cell-sub-" + key);
                         if (subEl) {
-                            subEl.textContent = formatMMSS(item.expiresAt - now);
+                            const isMine = item.holderId === mySessionId;
+                            subEl.textContent = (isMine ? "Bạn giữ • " : "Giữ • ") + formatMMSS(item.expiresAt - now);
                         }
                     }
                 }
 
-                // Cập nhật banner & modal của chính người dùng
                 const myNum = getMyHeldNumber();
                 const bannerEl = document.getElementById("active-hold-banner");
                 if (myNum && jerseyState[myNum]) {
@@ -1596,18 +1985,26 @@
                     if (status === "taken") {
                         const label = item.printName ? item.printName : "ĐÃ ĐẶT";
                         html += `
-                            <button type="button" class="num-cell num-cell-taken" disabled title="Số #${key} đã được đặt bởi ${item.bookerName || ''}">
+                            <button type="button" class="num-cell num-cell-taken" disabled title="Số #${key} đã được đặt bởi ${escapeHtml(item.bookerName || '')}">
                                 <span class="cell-num">${key}</span>
                                 <span class="cell-sub">${escapeHtml(label)}</span>
                             </button>`;
                     } else if (status === "holding") {
                         const isMine = item.holderId === mySessionId;
                         const rem = formatMMSS(item.expiresAt - now);
-                        html += `
-                            <button type="button" class="num-cell num-cell-hold ${isMine ? 'num-cell-hold-me' : ''}" onclick="handleCellClick('${key}')">
-                                <span class="cell-num">${key}</span>
-                                <span class="cell-sub" id="cell-sub-${key}">${rem}</span>
-                            </button>`;
+                        if (isMine) {
+                            html += `
+                                <button type="button" class="num-cell num-cell-hold num-cell-hold-me" onclick="handleCellClick('${key}')" title="Bạn đang giữ số #${key}">
+                                    <span class="cell-num">${key}</span>
+                                    <span class="cell-sub" id="cell-sub-${key}">Bạn giữ • ${rem}</span>
+                                </button>`;
+                        } else {
+                            html += `
+                                <button type="button" class="num-cell num-cell-hold" disabled title="Số #${key} đang có người khác giữ chỗ trong 10 phút">
+                                    <span class="cell-num">${key}</span>
+                                    <span class="cell-sub" id="cell-sub-${key}">Giữ • ${rem}</span>
+                                </button>`;
+                        }
                     } else {
                         html += `
                             <button type="button" class="num-cell num-cell-avail" onclick="handleCellClick('${key}')">
@@ -1673,7 +2070,7 @@
                             <td>${escapeHtml(r.bookerName)}</td>
                             <td><span class="badge-size">${escapeHtml(r.size || "M")}</span>${hwNote}</td>
                             <td style="font-family: monospace;">${maskedPhone}</td>
-                            <td style="font-size: 12px; color: #64748b;">${escapeHtml(r.bookedAt || "")}</td>
+                            <td style="font-size: 12px; color: #64748b; white-space: nowrap;">${escapeHtml(r.bookedAt || "")}</td>
                             ${adminCell}
                         </tr>`;
                 }).join("");
@@ -1686,7 +2083,7 @@
             }
 
             window.handleCellClick = function(key) {
-                loadState();
+                loadLocalState();
                 const now = Date.now();
                 const existing = jerseyState[key];
 
@@ -1708,20 +2105,34 @@
                     }
                 }
 
-                // Nếu người dùng đang giữ một số khác thì giải phóng số cũ trước
+                // Giải phóng số cũ nếu người dùng đang giữ một số khác
                 const prevHeld = getMyHeldNumber();
                 if (prevHeld && prevHeld !== key) {
                     delete jerseyState[prevHeld];
+                    publishCloudEvent({
+                        type: "release",
+                        key: prevHeld,
+                        holderId: mySessionId
+                    });
                 }
 
-                jerseyState[key] = {
+                const holdRecord = {
                     status: "holding",
                     holderId: mySessionId,
+                    ts: now,
                     expiresAt: now + HOLD_DURATION_MS
                 };
-                saveState();
+                jerseyState[key] = holdRecord;
+                saveLocalState();
                 refreshAllUI();
                 openBookingModalFor(key);
+
+                // Phát tín hiệu giữ chỗ lên Cloud ngay lập tức
+                publishCloudEvent({
+                    type: "hold",
+                    key: key,
+                    record: holdRecord
+                });
             };
 
             function openBookingModalFor(key) {
@@ -1753,9 +2164,15 @@
 
             window.cancelAndReleaseHold = function() {
                 if (activeJerseyNum && jerseyState[activeJerseyNum] && jerseyState[activeJerseyNum].holderId === mySessionId) {
-                    delete jerseyState[activeJerseyNum];
-                    saveState();
-                    showToast("Đã hủy giữ số #" + activeJerseyNum + ".", "warn");
+                    const releasedKey = activeJerseyNum;
+                    delete jerseyState[releasedKey];
+                    saveLocalState();
+                    publishCloudEvent({
+                        type: "release",
+                        key: releasedKey,
+                        holderId: mySessionId
+                    });
+                    showToast("Đã hủy giữ số #" + releasedKey + ".", "warn");
                 }
                 activeJerseyNum = null;
                 hideEl("booking-modal");
@@ -1899,15 +2316,6 @@
                 e.preventDefault();
                 if (!activeJerseyNum) return;
 
-                loadState();
-                const current = jerseyState[activeJerseyNum];
-                if (current && current.status === "taken") {
-                    showToast("Rất tiếc! Số #" + activeJerseyNum + " vừa có người chốt trước.", "error");
-                    hideEl("booking-modal");
-                    refreshAllUI();
-                    return;
-                }
-
                 const bookerName = document.getElementById("input-booker-name").value.trim();
                 const phone = document.getElementById("input-phone").value.trim();
                 const printName = document.getElementById("input-print-name").value.trim().toUpperCase();
@@ -1924,13 +2332,39 @@
                 const submitBtn = document.getElementById("submit-booking-btn");
                 const submitLabel = document.getElementById("submit-btn-label");
                 if (submitBtn) submitBtn.disabled = true;
-                if (submitLabel) submitLabel.textContent = "Đang chốt số & gửi mail...";
+                if (submitLabel) submitLabel.textContent = "Đang đồng bộ & gửi mail...";
+
+                // Đồng bộ lại lần cuối trước khi chốt để tránh trùng số
+                await fetchCloudHistory(false);
+
+                const now = Date.now();
+                const current = jerseyState[activeJerseyNum];
+                if (current && current.status === "taken") {
+                    if (submitBtn) submitBtn.disabled = false;
+                    if (submitLabel) submitLabel.textContent = "Xác Nhận Đặt Áo & Gửi Mail";
+                    showToast("Rất tiếc! Số #" + activeJerseyNum + " vừa có người chốt trước.", "error");
+                    activeJerseyNum = null;
+                    hideEl("booking-modal");
+                    refreshAllUI();
+                    return;
+                }
+
+                if (current && current.status === "holding" && current.holderId !== mySessionId && current.expiresAt > now) {
+                    if (submitBtn) submitBtn.disabled = false;
+                    if (submitLabel) submitLabel.textContent = "Xác Nhận Đặt Áo & Gửi Mail";
+                    showToast("Số #" + activeJerseyNum + " đang được người khác giữ chỗ!", "warn");
+                    activeJerseyNum = null;
+                    hideEl("booking-modal");
+                    refreshAllUI();
+                    return;
+                }
 
                 const nowStr = new Date().toLocaleString("vi-VN");
                 const numLocked = activeJerseyNum;
-
-                jerseyState[numLocked] = {
+                const takenRecord = {
                     status: "taken",
+                    holderId: mySessionId,
+                    ts: now,
                     bookerName,
                     printName,
                     phone,
@@ -1940,7 +2374,16 @@
                     memo,
                     bookedAt: nowStr
                 };
-                saveState();
+
+                jerseyState[numLocked] = takenRecord;
+                saveLocalState();
+
+                // Phát trạng thái ĐÃ CHỐT lên Cloud ngay lập tức cho toàn bộ thiết bị
+                await publishCloudEvent({
+                    type: "book",
+                    key: numLocked,
+                    record: takenRecord
+                });
 
                 const hwStr = (height || weight)
                     ? `${height ? height + " cm" : ""}${height && weight ? " - " : ""}${weight ? weight + " kg" : ""}`
@@ -1994,7 +2437,7 @@
                 if (noticeEl) {
                     noticeEl.textContent = emailSentOk
                         ? "Đã tự động gửi thông tin đăng ký về email Ban Tổ Chức!"
-                        : "Đã chốt số áo thành công! Bạn có thể bấm nút bên dưới để gửi thêm qua Zalo.";
+                        : "Đã chốt số áo & đồng bộ thành công! Bạn có thể sao chép bên dưới để gửi Zalo.";
                 }
 
                 const summaryBox = document.getElementById("success-summary-box");
@@ -2061,14 +2504,24 @@
                 showEl("admin-unlock-modal", "flex");
             };
 
-            window.confirmAdminUnlock = function() {
+            window.confirmAdminUnlock = async function() {
                 if (!isAdminMode || !pendingUnlockNum) return;
-                delete jerseyState[pendingUnlockNum];
-                saveState();
-                showToast("Đã mở khóa lại số áo #" + pendingUnlockNum + ".", "info");
+                const keyToUnlock = pendingUnlockNum;
+                const uTs = Date.now();
+                unlockedAtMap[keyToUnlock] = uTs;
+                delete jerseyState[keyToUnlock];
+                saveLocalState();
+
                 pendingUnlockNum = null;
                 hideEl("admin-unlock-modal");
                 refreshAllUI();
+                showToast("Đã mở khóa lại số áo #" + keyToUnlock + ".", "info");
+
+                await publishCloudEvent({
+                    type: "unlock",
+                    key: keyToUnlock,
+                    ts: uTs
+                });
             };
 
             window.exportToCSV = function() {
@@ -2102,8 +2555,9 @@
                 showToast("Đã xuất danh sách ra file Excel (.csv)!", "info");
             };
 
-            // Bảo vệ chống F12 / DevTools
+            // Chặn chuột phải và phím tắt xem mã nguồn (không gây lỗi bàn phím điện thoại)
             document.addEventListener("contextmenu", function(e) {
+                if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
                 e.preventDefault();
             });
 
@@ -2119,26 +2573,32 @@
                 }
             });
 
-            setInterval(function() {
-                const widthDiff = window.outerWidth - window.innerWidth > 220;
-                const heightDiff = window.outerHeight - window.innerHeight > 220;
-                const shield = document.getElementById("sec-shield-overlay");
-                if (shield) {
-                    shield.style.display = (widthDiff || heightDiff) ? "flex" : "none";
-                }
-            }, 1000);
-
             window.addEventListener("storage", function(e) {
                 if (e.key === _0x2a(6)) {
-                    loadState();
+                    loadLocalState();
                     refreshAllUI();
                 }
             });
 
-            // Khởi tạo ứng dụng
-            loadState();
+            // Đồng bộ ngay khi người dùng chuyển từ ứng dụng ngân hàng quay lại trình duyệt
+            document.addEventListener("visibilitychange", function() {
+                if (document.visibilityState === "visible") {
+                    fetchCloudHistory(false);
+                }
+            });
+
+            // Khởi tạo ứng dụng & kết nối đồng bộ đám mây
+            loadLocalState();
             refreshAllUI();
+            fetchCloudHistory(false);
+            connectCloudStream();
+
             setInterval(updateCountdowns, 1000);
+            setInterval(function() {
+                if (document.visibilityState === "visible") {
+                    fetchCloudHistory(false);
+                }
+            }, 15000);
         })();
     </script>
 </body>
